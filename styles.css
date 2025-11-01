@@ -1,0 +1,143 @@
+/* Define CSS Variables for easy color management, mimicking the Sky/Gray Tailwind palette */
+:root {
+    --color-primary: #0369a1; /* Dark Blue/Sky 700 */
+    --color-secondary: #0ea5e9; /* Light Blue/Sky 500 */
+    --color-text: #374151; /* Gray 700 */
+    --color-bg: #f7f9fb; /* Light background */
+    --color-border: #e5e7eb; /* Light Gray 200 */
+}
+
+/* General Setup and Layout */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-bg);
+    padding: 1rem; /* Padding for mobile */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+@media (min-width: 768px) {
+    body {
+        padding: 2.5rem; /* Padding for desktop */
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 64rem; /* Max width to center the content */
+}
+
+/* Header Styling */
+.header {
+    text-align: center;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    background-color: white;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border-radius: 0.75rem;
+}
+
+.header h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1f2937; /* Gray 800 */
+    letter-spacing: -0.025em;
+}
+
+.header p {
+    font-size: 1.125rem;
+    color: var(--color-secondary);
+    margin-top: 0.5rem;
+}
+
+/* Table Wrapper and Shadow */
+.table-wrapper {
+    overflow-x: auto;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+}
+
+/* Table Styling */
+.flight-table {
+    width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
+}
+
+/* Table Headers (thead) */
+.flight-table thead {
+    background-color: var(--color-primary);
+    color: white;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.flight-table th {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    border-right: 1px solid #075985; /* Darker border for separation */
+}
+
+.flight-table th:last-child {
+    border-right: none;
+}
+
+/* Table Body (tbody) and Rows */
+.flight-table tbody {
+    background-color: white;
+    color: var(--color-text);
+    font-size: 1rem;
+}
+
+.flight-table tr {
+    transition: background-color 0.15s ease-in-out;
+}
+
+.flight-table tr:hover {
+    background-color: #f0f9ff; /* Sky 50 on hover */
+}
+
+/* Table Data Cells (td) */
+.flight-table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Remove bottom border from the last main row */
+.flight-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Specific Column Styles */
+.destination {
+    font-weight: 500;
+}
+
+.price {
+    color: #10b981; /* Green 500 */
+    font-weight: 600;
+}
+
+.airline-link {
+    color: var(--color-secondary);
+    transition: color 0.15s ease-in-out;
+}
+
+.airline-link:hover {
+    color: #0c4a6e; /* Darker link color on hover */
+    text-decoration: underline;
+}
+
+/* Footer Row Styling */
+.footer-row td {
+    background-color: #f3f4f6; /* Gray 100 */
+    text-align: center;
+    font-size: 0.75rem;
+    color: #6b7280; /* Gray 500 */
+    padding: 0.75rem 1.5rem;
+    /* Round the bottom corners of the table */
+    border-radius: 0 0 0.75rem 0.75rem;
+}
